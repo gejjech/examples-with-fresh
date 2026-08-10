@@ -1,24 +1,100 @@
-# Fresh project
+# examples-with-fresh
+
+
 
 Your new Fresh project is ready to go. You can follow the Fresh "Getting
-Started" guide here: https://fresh.deno.dev/docs/getting-started
 
-### Usage
+## Table of Contents
 
-Make sure to install Deno:
-https://docs.deno.com/runtime/getting_started/installation
+- [Overview](#overview)
+- [Quick Start](#quick-start)
+- [Model Routing](#model-routing)
+- [Project Layout](#project-layout)
+- [Development](#development)
+- [Related Repositories](#related-repositories)
 
-Then start the project in development mode:
+## Overview
+
+Your new Fresh project is ready to go. You can follow the Fresh "Getting
+
+| | |
+|---|---|
+| **Stack** | — |
+| **Frameworks** | — |
+| **Tests** | none detected |
+| **Commits** | 2 |
+| **Last activity** | 2026-08-10 |
+| **Visibility** | public |
+
+## Quick Start
+
+### Install
+
+```bash
+# No dependency manifest detected — see source layout below.
+```
+
+### Run
+
+```bash
+# Entry point not auto-detected; inspect the layout below.
+```
+
+## Model Routing
+
+Agent work in this repo routes through Azure AI Foundry. See [`AGENTS.md`](./AGENTS.md)
+for the full contract.
+
+| Purpose | Deployment | Endpoint |
+|---|---|---|
+| Default / general | `gpt-5.6-sol` | `/openai/v1/chat/completions` |
+| Deep reasoning | `claude-opus-5` | `/openai/v1/responses` **only** |
+| Embeddings | `text-embedding-3-small` | `/openai/v1/embeddings` |
+
+```bash
+export AZURE_FOUNDRY_API_KEY=...        # never commit this
+export AZURE_FOUNDRY_BASE_URL=https://<resource>.openai.azure.com/openai/v1
+```
+
+> **Gotcha:** Claude deployments on Azure return `404 api_not_supported` on
+> `/chat/completions`. They answer **only** via the Responses API.
+
+## Project Layout
 
 ```
-deno task dev
+AGENTS.md
+LICENSE
+README.md
+components/
+deno.json
+deno.lock
+dev.ts
+islands/
+main.ts
+routes/
+static/
+utils.ts
 ```
 
-This will watch the project directory and restart as necessary.
+## Development
 
+```bash
+# lint / format before committing
+# no linter configured
 
-### Clone and deploy
+# run the CI check locally
+gh workflow run hermes-azure-check.yml
+```
 
-Deploy your own version of this example with a couple of clicks
+Secrets live in environment variables and CI secrets — never in tracked files.
 
-[![Deploy on Deno](https://deno.com/button)](https://app.deno.com/new?clone=https://github.com/denoland/examples&path=with-fresh)
+## Related Repositories
+
+Part of a 84-repository workspace sharing one agentic contract:
+
+- **[agentic-harness](https://github.com/sahiixx/agentic-harness)** — patterns, contracts, and reference implementations
+- `AGENTS.md` in every repo pins identical model routing
+
+---
+
+<sub>README maintained by the agentic harness · last regenerated 2026-08-10</sub>
